@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Login / Signup — TravelGo</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main style="min-height:80vh;display:flex;align-items:center;justify-content:center;padding:28px">
+    <div style="max-width:420px;width:100%;background:var(--card);padding:20px;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,0.08)">
+      <h3 style="margin-bottom:12px">Login</h3>
+      <form id="authForm" onsubmit="handleAuth(event)">
+        <input name="email" type="email" placeholder="Email" required style="width:100%;margin-bottom:8px;padding:10px;border-radius:8px;border:1px solid rgba(0,0,0,0.06)"/>
+        <input name="password" type="password" placeholder="Password" required style="width:100%;margin-bottom:8px;padding:10px;border-radius:8px;border:1px solid rgba(0,0,0,0.06)"/>
+        <div style="display:flex;gap:8px;margin-bottom:8px">
+          <button class="btn primary" type="submit">Login</button>
+          <button type="button" class="btn" onclick="fillDemo()">Use demo</button>
+        </div>
+        <p style="font-size:14px;color:var(--muted)">Don't have an account? <a href="#" onclick="signup()">Sign up</a></p>
+      </form>
+    </div>
+  </main>
+
+<script>
+  function handleAuth(e){
+    e.preventDefault();
+    const f = e.target;
+    const email = f.email.value;
+    const password = f.password.value;
+    // very small demo auth using localStorage
+    let users = JSON.parse(localStorage.getItem('tg_users')||'[]');
+    const found = users.find(u => u.email === email && u.password === password);
+    if(found){
+      localStorage.setItem('tg_current_user', JSON.stringify({email:found.email,name:found.name||found.email}));
+      alert('Login success (demo).');
+      location.href = 'index.html';
+      return;
+    }
+    // if user not found, offer signup
+    if(confirm('No account found. Create new account?')){
+      const name = prompt('Your name (for profile):') || email.split('@')[0];
+      users.push({email,password,name});
+      localStorage.setItem('tg_users', JSON.stringify(users));
+      localStorage.setItem('tg_current_user', JSON.stringify({email,name}));
+      alert('Account created and logged in.');
+      location.href = 'index.html';
+    }
+  }
+
+  function signup(){ const email = prompt('Enter email for signup:'); const pw = prompt('Enter password:'); if(email && pw){ let u = JSON.parse(localStorage.getItem('tg_users')||'[]'); u.push({email,password:pw,name:email.split('@')[0]}); localStorage.setItem('tg_users', JSON.stringify(u)); alert('Signed up. Now login with same credentials.'); } }
+
+  function fillDemo(){ document.querySelector('input[name="email"]').value='demo@example.com'; document.querySelector('input[name="password"]').value='demo123'; }
+</script>
+</body>
+</html>

@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>TravelGo — Explore The World</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-row">
+        <h1 class="logo">Travel<span>Go</span></h1>
+
+        <!-- NAVBAR -->
+        <nav class="navbar">
+          <div class="logo">TravelNow</div>
+
+          <!-- Menu Button (Mobile) -->
+          <div class="menu-btn" onclick="toggleMenu()">☰</div>
+
+          <ul class="nav-links" id="navLinks">
+            <li><a href="#">Home</a></li>
+            <li><a href="#">Destinations</a></li>
+            <li><a href="pages/booking.html">Booking</a></li>
+            <li><a href="pages/login.html">Login</a></li>
+            <li><a href="#">Contact</a></li>
+          </ul>
+        </nav>
+
+        <div class="header-actions">
+          <button id="themeToggle" aria-label="Toggle theme">🌓</button>
+          <a class="btn login" href="login.html">Login / Sign up</a>
+          <button class="hamburger" id="hamburger" aria-label="Open menu">
+            ☰
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section id="home" class="hero">
+        <div class="container hero-inner">
+          <div class="hero-text">
+            <h2>Explore The World</h2>
+            <p>
+              Discover new places, experience different cultures and make
+              memories.
+            </p>
+            <div class="hero-ctas">
+              <a class="btn primary" href="booking.html">Book Now</a>
+              <a class="btn ghost" href="#dest">Popular Destinations</a>
+            </div>
+          </div>
+        </div>
+        <div class="hero-deco"></div>
+      </section>
+
+      <section id="dest" class="destinations container">
+        <h3 class="section-title">Popular Destinations</h3>
+        <div class="grid dest-grid">
+          <article class="card">
+            <img
+              src="https://images.unsplash.com/photo-1512100356356-de1b84283e18?q=80&w=775&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+              alt="Maldives"
+            />
+            <div class="card-body">
+              <h4>Maldives</h4>
+              <p>
+                Turquoise water, overwater villas and unforgettable sunsets.
+              </p>
+              <a href="booking.html" class="btn small">Book Package</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <img
+              src="https://images.unsplash.com/photo-1549144511-f099e773c147?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+              alt="Paris"
+            />
+            <div class="card-body">
+              <h4>Paris</h4>
+              <p>The city of lights — art, food and romance.</p>
+              <a href="booking.html" class="btn small">Book Package</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <img
+              src="https://plus.unsplash.com/premium_photo-1697729914552-368899dc4757?q=80&w=1112&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+              alt="Dubai"
+            />
+            <div class="card-body">
+              <h4>Dubai</h4>
+              <p>Luxury, desert safaris and modern wonders.</p>
+              <a href="booking.html" class="btn small">Book Package</a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="service" class="services">
+        <div class="container">
+          <h3 class="section-title">Our Services</h3>
+          <div class="grid service-grid">
+            <div class="service">
+              <h4>Hotel Booking</h4>
+              <p>Handpicked hotels for every budget.</p>
+              <a
+                href="hotelbookingbtn">click here</a>
+            <div class="service">
+              <h4>Flight Booking</h4>
+              <p>Compare and book the best flights.</p>
+            </div>
+            <div class="service">
+              <h4>Custom Tours</h4>
+              <p>Tailored itineraries to suit your taste.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="highlight container">
+        <div class="highlight-inner">
+          <h3>Why TravelGo?</h3>
+          <p>Simple booking, transparent pricing, and 24/7 support.</p>
+          <a class="btn" href="booking.html">Start your journey</a>
+        </div>
+      </section>
+       <section id="contact" class="contact container">
+        <h3 class="section-title">Contact Us</h3>
+        <form
+          id="contactForm"
+          class="form-grid"
+          onsubmit="handleContact(event)"
+        >
+          <input name="name" placeholder="Your name" required />
+          <input type="email" name="email" placeholder="Email" required />
+          <input name="phone" placeholder="Phone (optional)" />
+          <textarea name="message" placeholder="Message" required></textarea>
+          <button class="btn primary" type="submit">Send Message</button>
+        </form>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div class="footer-col">
+          <h4>TravelGo</h4>
+          <p>Plan your trip. Book with confidence.</p>
+        </div>
+        <div class="footer-col">
+          <h5>Quick Links</h5>
+          <ul>
+            <li><a href="index.html#dest">Destinations</a></li>
+            <li><a href="booking.html">Booking</a></li>
+            <li><a href="login.html">Login</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Follow Us</h5>
+          <p>Instagram | Facebook | Twitter</p>
+        </div>
+      </div>
+      <div class="container copyright">
+        <small>© 2025 TravelGo. All rights reserved.</small>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>

@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Booking — TravelGo</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-row">
+      <h1 class="logo">Travel<span>Go</span></h1>
+      <nav class="main-nav">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="index.html#dest">Destinations</a></li>
+          <li><a href="booking.html">Booking</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <a class="btn login" href="login.html">Login</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <h3 class="section-title">Book your trip</h3>
+    <form id="bookingForm" class="form-grid" onsubmit="handleBooking(event)">
+      <input name="fullName" placeholder="Full name" required />
+      <input name="email" type="email" placeholder="Email" required />
+      <input name="destination" placeholder="Destination (e.g. Paris)" required />
+      <input name="guests" type="number" min="1" placeholder="Guests" required />
+      <input name="checkin" type="date" required />
+      <input name="checkout" type="date" required />
+      <textarea name="notes" placeholder="Any special requests"></textarea>
+      <button class="btn primary" type="submit">Confirm Booking</button>
+    </form>
+
+    <section style="margin-top:28px">
+      <h4>Your saved bookings (local demo)</h4>
+      <div id="bookingsList"></div>
+    </section>
+  </main>
+
+  <script>
+    function handleBooking(e){
+      e.preventDefault();
+      const f = e.target;
+      const data = {
+        fullName: f.fullName.value,
+        email: f.email.value,
+        destination: f.destination.value,
+        guests: f.guests.value,
+        checkin: f.checkin.value,
+        checkout: f.checkout.value,
+        notes: f.notes.value,
+        bookedAt: new Date().toISOString()
+      };
+      const bookings = JSON.parse(localStorage.getItem('bookings')||'[]');
+      bookings.push(data);
+      localStorage.setItem('bookings', JSON.stringify(bookings));
+      alert('Booking saved locally for demo.');
+      f.reset();
+      renderBookings();
+    }
+
+    function renderBookings(){
+      const el = document.getElementById('bookingsList');
+      const bookings = JSON.parse(localStorage.getItem('bookings')||'[]');
+      if(!bookings.length){ el.innerHTML = '<p class="text-muted">No bookings yet.</p>'; return; }
+      el.innerHTML = bookings.map(b => `
+        <div style="border:1px solid rgba(0,0,0,0.06);padding:10px;border-radius:8px;margin-bottom:8px">
+          <strong>${b.fullName}</strong> — ${b.destination} (${b.checkin} → ${b.checkout}) <br/>
+          Guests: ${b.guests} • Saved: ${new Date(b.bookedAt).toLocaleString()}
+        </div>
+      `).join('');
+    }
+    renderBookings();
+  </script>
+</body>
+</html>
